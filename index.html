@@ -564,6 +564,15 @@
 
     // ─── Yes Button Logic ─────────────────────────────────
     function sayYes() {
+      // Start music when she says Yes!
+      if (!musicPlaying) {
+        bgMusic.play().then(() => {
+          musicPlaying = true;
+          musicBtn.textContent = '🎵';
+          musicBtn.classList.add('playing');
+        }).catch(() => {});
+      }
+
       document.getElementById('mainCard').style.display = 'none';
       const success = document.getElementById('successScreen');
       success.classList.add('show');
@@ -629,19 +638,6 @@
       }
       musicPlaying = !musicPlaying;
     }
-
-    // Auto-play music on first user interaction (browsers block autoplay without interaction)
-    function startMusicOnInteraction() {
-      if (!musicPlaying) {
-        bgMusic.play().then(() => {
-          musicPlaying = true;
-          musicBtn.textContent = '🎵';
-          musicBtn.classList.add('playing');
-        }).catch(() => {});
-      }
-      document.removeEventListener('click', startMusicOnInteraction);
-    }
-    document.addEventListener('click', startMusicOnInteraction);
 
     // ─── Init ─────────────────────────────────────────────
     createFloatingHearts();
